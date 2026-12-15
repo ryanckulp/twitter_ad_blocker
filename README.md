@@ -9,7 +9,7 @@ No signup, and it doesn't track anything you do.
 - Promoted posts, including link-card ads labelled "Ad from ‹domain›" and boosted posts
 - Promoted trends ("What's happening") and promoted accounts ("Who to follow")
 - Suggested articles ("You might like")
-- "Subscribe to Premium" and "Upgrade to Premium+" sidebar upsells
+- Premium upsells, in any language: the sidebar cards ("Subscribe to Premium", "Upgrade to Premium+") and prompts like "Get Reply Boost with Premium"
 
 Promoted posts are hidden on both versions of X's website: the legacy one and the new one X began rolling out in late 2026. Detection works in [all languages](https://github.com/ryanckulp/twitter_ad_blocker/pull/18) because it relies on X's icons and page structure, not only on English text.
 

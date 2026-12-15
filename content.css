@@ -11,8 +11,14 @@ li[data-index]:has([data-hide-x-ads]):not(:has([role="article"][data-href]:not([
   overflow: hidden !important;
 }
 
-/* Premium upsells in the sidebar */
+/* Premium upsells. They all link to /i/premium_sign_up, which catches them in any language. */
+/* Sidebar cards like "Subscribe to Premium" and "Upgrade to Premium+": legacy client, then new client */
+[data-testid="sidebarColumn"] aside:has(a[href^="/i/premium_sign_up"]),
 aside[aria-label="Subscribe to Premium"],
-aside[aria-label="Upgrade to Premium+"] {
+aside[aria-label="Upgrade to Premium+"],
+main + aside > div > div > :is(section, [role="complementary"]):has(a[href^="/i/premium_sign_up"]),
+/* Prompts around the post composer, like "Get Reply Boost with Premium" */
+[aria-live="polite"][role="status"]:has(a[href^="/i/premium_sign_up"]),
+[data-slot="xds-callout"]:has(a[href^="/i/premium_sign_up"]) {
   display: none !important;
 }

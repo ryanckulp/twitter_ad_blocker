@@ -3,7 +3,7 @@
   "name": "Hide X.com Ads",
   "short_name": "Block Ads on X",
   "description": "Free tool that hides Promoted Tweets/Posts while you browse X.com (formerly Twitter).",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "icons": {
     "16": "img/hide-x-ads-16.png",
     "48": "img/hide-x-ads-48.png",
