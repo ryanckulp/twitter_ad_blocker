@@ -60,7 +60,33 @@
 
   <div data-testid="trend" id="rweb-organic-trend"><span>#Weather</span></div>
 
-  <aside aria-label="Subscribe to Premium" id="rweb-premium-aside">Subscribe to Premium</aside>
+  <div data-testid="sidebarColumn">
+    <aside aria-label="Subscribe to Premium" role="complementary" id="rweb-premium-aside">Subscribe to Premium</aside>
+    <aside aria-label="Assine o Premium" role="complementary" id="rweb-premium-aside-pt">
+      <h2>Assine o Premium</h2><a href="/i/premium_sign_up">Inscrever-se</a>
+    </aside>
+    <aside aria-label="Who to follow" role="complementary" id="rweb-who-to-follow"><a href="/someone">Someone</a></aside>
+  </div>
+
+  <div data-testid="tweet" tabindex="-1">
+    <div aria-live="polite" role="status" id="rweb-reply-boost">
+      Want more people to see your reply? <a href="/i/premium_sign_up?referring_page=reply_boost">Get Reply Boost with Premium</a>
+    </div>
+    <div aria-live="polite" role="status" id="rweb-status-organic">Your post was sent.</div>
+  </div>
+</div>
+
+<div class="fixtures">
+  <h2>New client (xweb) sidebar</h2>
+  <main></main>
+  <aside><div>
+    <div></div>
+    <div>
+      <section id="xweb-premium-module"><h2>Subscribe to Premium</h2><a href="/i/premium_sign_up">Subscribe</a></section>
+      <section id="xweb-trends-module"><h2>What’s happening</h2><a href="/explore">Show more</a></section>
+    </div>
+  </div></aside>
+  <div data-slot="xds-callout" id="xweb-premium-callout">Upgrade to write longer posts <a href="/i/premium_sign_up">Upgrade</a></div>
 </div>
 
 <div class="fixtures">
@@ -164,6 +190,13 @@
     ['rweb-promoted-trend', true, 'legacy: promoted trend (icon)'],
     ['rweb-organic-trend', false, 'legacy: normal trend'],
     ['rweb-premium-aside', true, 'legacy: "Subscribe to Premium" sidebar'],
+    ['rweb-premium-aside-pt', true, 'legacy: Premium sidebar in Portuguese (issue #53)'],
+    ['rweb-who-to-follow', false, 'legacy: "Who to follow" sidebar'],
+    ['rweb-reply-boost', true, 'legacy: "Get Reply Boost with Premium" prompt (issue #54)'],
+    ['rweb-status-organic', false, 'legacy: ordinary status message'],
+    ['xweb-premium-module', true, 'new: Premium sidebar module'],
+    ['xweb-trends-module', false, 'new: other sidebar module'],
+    ['xweb-premium-callout', true, 'new: inline Premium callout'],
     ['xweb-organic', false, 'new: post with "Ad" author/text, a normal card and a quoted ad'],
     ['xweb-ad-card', true, 'new: link card labelled "Ad from forgeoftraders.com" (issue #57)'],
     ['xweb-ad-promoted-id', true, 'new: post with a "-promoted" label element'],
