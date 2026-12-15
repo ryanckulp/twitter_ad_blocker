@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!--
+  Fixture test for content.js. It mimics the markup of both X web clients with
+  made-up posts, loads the content script, then checks what got hidden.
+
+  Run it from the repo root:  python3 -m http.server 8000
+  then open http://localhost:8000/test/  (the tab title ends in PASS or FAIL).
+-->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Hide X Ads tests</title>
+  <link rel="stylesheet" href="../content.css">
+  <style>
+    body { font: 14px/1.4 system-ui, sans-serif; margin: 2rem; }
+    .fixtures { border: 1px dashed #aaa; padding: 1rem; margin-bottom: 2rem; }
+    ul { list-style: none; padding: 0; }
+    td { padding: 2px 10px; }
+    .pass { color: #187a3c; } .fail { color: #c0262d; font-weight: bold; }
+  </style>
+</head>
+<body>
+<h1>Hide X Ads tests</h1>
+
+<div class="fixtures">
+  <h2>Legacy client (rweb)</h2>
+
+  <div data-testid="cellInnerDiv">
+    <article data-testid="tweet" id="rweb-organic">
+      <div data-testid="User-Name"><span>Ad</span></div>
+      <div data-testid="tweetText"><span>Ad</span></div>
+    </article>
+  </div>
+
+  <div data-testid="cellInnerDiv">
+    <article data-testid="tweet" id="rweb-ad-label">
+      <div data-testid="User-Name"><span>Some Brand</span></div>
+      <div><span>Ad</span></div>
+      <div data-testid="tweetText"><span>Buy our thing</span></div>
+    </article>
+  </div>
+
+  <div data-testid="cellInnerDiv">
+    <div data-testid="placementTracking" id="rweb-ad-placement">
+      <article data-testid="tweet"><div data-testid="tweetText"><span>Buy our other thing</span></div></article>
+    </div>
+  </div>
+
+  <div data-testid="cellInnerDiv">
+    <article data-testid="tweet" id="rweb-organic-video">
+      <div data-testid="tweetText"><span>Look at this video</span></div>
+      <div data-testid="placementTracking"><video></video></div>
+    </article>
+  </div>
+
+  <div data-testid="trend" id="rweb-promoted-trend">
+    <span>#SomeBrand</span>
+    <svg viewBox="0 0 24 24"><path d="M20.75 2H3.25C2.007 2 1 3.007 1 4.25v15.5C1 20.993 2.007 22 3.25 22h17.5c1.243 0 2.25-1.007 2.25-2.25V4.25C23 3.007 21.993 2 20.75 2zM17.5 13.504c0 .483-.392.875-.875.875s-.875-.393-.875-.876V9.967l-7.547 7.546c-.17.17-.395.256-.62.256s-.447-.086-.618-.257c-.342-.342-.342-.896 0-1.237l7.547-7.547h-3.54c-.482 0-.874-.393-.874-.876s.392-.875.875-.875h5.65c.483 0 .875.39.875.874v5.65z"></path></svg>
+  </div>
+
+  <div data-testid="trend" id="rweb-organic-trend"><span>#Weather</span></div>
+
+  <aside aria-label="Subscribe to Premium" id="rweb-premium-aside">Subscribe to Premium</aside>
+</div>
+
+<div class="fixtures">
+  <h2>New client (xweb)</h2>
+  <ul id="xweb-timeline">
+    <!-- Organic post: "Ad" as a display name and as the post text, a normal link card, and a quoted post that carries an ad label -->
+    <li data-index="0">
+      <div role="article" id="xweb-organic" data-href="/alice/status/1" aria-labelledby="_r_a_-promoted _r_a_-author _r_a_-text">
+        <article role="none"><div>
+          <div id="_r_a_-author"><a href="/alice">Ad</a></div>
+          <div><button><svg data-icon="icon-more-dots-hor"><use href="#icon-more-dots-hor"></use></svg></button></div>
+          <div id="_r_a_-text">Ad</div>
+          <a href="https://example.com" target="_blank"><div>From example.com</div></a>
+          <div data-slot="embedded-tweet-frame">
+            <a href="https://quoted.example" target="_blank"><div>Ad from quoted.example</div></a>
+          </div>
+        </div></article>
+      </div>
+    </li>
+
+    <!-- Issue #57: link card labelled "Ad from <domain>", no other ad marker -->
+    <li data-index="1" id="xweb-ad-card-row">
+      <div role="article" id="xweb-ad-card" data-href="/ForgeOfTraders/status/2" aria-labelledby="_r_b_-promoted _r_b_-author _r_b_-text">
+        <article role="none"><div>
+          <div id="_r_b_-author"><a href="/ForgeOfTraders">Forge of Traders</a></div>
+          <div><button><svg data-icon="icon-more-dots-hor"><use href="#icon-more-dots-hor"></use></svg></button></div>
+          <div id="_r_b_-text">Start a $5K simulated trading program from $13.</div>
+          <a href="https://forgeoftraders.com" target="_blank"><div>Ad from forgeoftraders.com</div></a>
+        </div></article>
+      </div>
+    </li>
+
+    <!-- The post's aria-labelledby "-promoted" element exists (any language) -->
+    <li data-index="2">
+      <div role="article" id="xweb-ad-promoted-id" data-href="/brand/status/3" aria-labelledby="_r_c_-promoted _r_c_-author _r_c_-text">
+        <article role="none"><div>
+          <div id="_r_c_-author"><a href="/brand">Brand</a></div>
+          <span id="_r_c_-promoted">Anzeige</span>
+          <div id="_r_c_-text">Kaufen Sie jetzt</div>
+        </div></article>
+      </div>
+    </li>
+
+    <!-- "Ad" disclosure: a link to the advertiser right before the More button (any language) -->
+    <li data-index="3">
+      <div role="article" id="xweb-ad-disclosure" data-href="/marca/status/4" aria-labelledby="_r_d_-promoted _r_d_-author _r_d_-text">
+        <article role="none"><div>
+          <div id="_r_d_-author"><a href="/marca">Marca</a></div>
+          <div><a href="/marca">Publicidad</a><button><svg data-icon="icon-more-dots-hor"><use href="#icon-more-dots-hor"></use></svg></button></div>
+          <div id="_r_d_-text">Compra ahora</div>
+        </div></article>
+      </div>
+    </li>
+
+    <!-- Boosted post: rocket badge in the post header -->
+    <li data-index="4">
+      <div role="article" id="xweb-ad-boost" data-href="/booster/status/5" aria-labelledby="_r_e_-promoted _r_e_-author _r_e_-text">
+        <article role="none">
+          <span><svg data-icon="icon-rocket"><use href="#icon-rocket"></use></svg> Boosted</span>
+          <div><div id="_r_e_-author"><a href="/booster">Booster</a></div><div id="_r_e_-text">Hello</div></div>
+        </article>
+      </div>
+    </li>
+
+    <!-- Localized "Ad from" labels, including bidi marks around the domain -->
+    <li data-index="5">
+      <div role="article" id="xweb-ad-card-ja" data-href="/jp/status/6" aria-labelledby="_r_f_-promoted">
+        <article role="none"><a href="https://example.jp" target="_blank"><div>example.jp からの広告</div></a></article>
+      </div>
+    </li>
+    <li data-index="6">
+      <div role="article" id="xweb-ad-card-ar" data-href="/ar/status/7" aria-labelledby="_r_g_-promoted">
+        <article role="none"><a href="https://example.ae" target="_blank"><div>إعلان من &#x2066;example.ae&#x2069;</div></a></article>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<h2>Results</h2>
+<table id="results"></table>
+
+<script src="../content.js"></script>
+<script>
+  // Lazy-loaded ad: the row renders first, its label arrives later
+  setTimeout(() => {
+    const li = document.createElement('li');
+    li.dataset.index = '7';
+    li.innerHTML = `
+      <div role="article" id="xweb-ad-lazy" data-href="/lazy/status/8" aria-labelledby="_r_h_-promoted">
+        <article role="none"><a href="https://lazy.example" target="_blank"><div id="lazy-label"></div></a></article>
+      </div>`;
+    document.getElementById('xweb-timeline').appendChild(li);
+    setTimeout(() => { document.getElementById('lazy-label').textContent = 'Ad from lazy.example'; }, 300);
+  }, 300);
+
+  const expectations = [
+    ['rweb-organic', false, 'legacy: post whose author and text are "Ad"'],
+    ['rweb-ad-label', true, 'legacy: post with an "Ad" label'],
+    ['rweb-ad-placement', true, 'legacy: post inside a promoted placement'],
+    ['rweb-organic-video', false, 'legacy: video post (placement tracking inside the post)'],
+    ['rweb-promoted-trend', true, 'legacy: promoted trend (icon)'],
+    ['rweb-organic-trend', false, 'legacy: normal trend'],
+    ['rweb-premium-aside', true, 'legacy: "Subscribe to Premium" sidebar'],
+    ['xweb-organic', false, 'new: post with "Ad" author/text, a normal card and a quoted ad'],
+    ['xweb-ad-card', true, 'new: link card labelled "Ad from forgeoftraders.com" (issue #57)'],
+    ['xweb-ad-promoted-id', true, 'new: post with a "-promoted" label element'],
+    ['xweb-ad-disclosure', true, 'new: advertiser link before the More button'],
+    ['xweb-ad-boost', true, 'new: boosted post'],
+    ['xweb-ad-card-ja', true, 'new: Japanese "Ad from" card'],
+    ['xweb-ad-card-ar', true, 'new: Arabic "Ad from" card with bidi marks'],
+    ['xweb-ad-lazy', true, 'new: ad whose label loads late'],
+  ];
+
+  const isVisible = id => {
+    const el = document.getElementById(id);
+    return !!el && el.getClientRects().length > 0;
+  };
+
+  setTimeout(() => {
+    document.dispatchEvent(new Event('scroll')); // older versions only re-checked on scroll
+    setTimeout(() => {
+      const results = expectations.map(([id, hidden, label]) => ({id, label, pass: isVisible(id) !== hidden, expected: hidden ? 'hidden' : 'visible'}));
+      const row = document.getElementById('xweb-ad-card-row');
+      results.push({id: 'xweb-ad-card-row', label: 'new: timeline row of a hidden ad collapses', pass: !row || row.offsetHeight <= 1, expected: 'height ≤ 1px'});
+
+      document.getElementById('results').innerHTML = results.map(r =>
+        `<tr class="${r.pass ? 'pass' : 'fail'}"><td>${r.pass ? 'PASS' : 'FAIL'}</td><td>${r.label}</td><td>expected ${r.expected}</td></tr>`).join('');
+      const failed = results.filter(r => !r.pass);
+      window.testResults = {failed: failed.map(r => r.id), total: results.length};
+      document.title += failed.length ? ` — FAIL (${failed.length}/${results.length})` : ` — PASS (${results.length})`;
+    }, 200);
+  }, 1200);
+</script>
+</body>
+</html>
