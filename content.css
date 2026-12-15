@@ -1,0 +1,18 @@
+/* Ads that content.js found */
+[data-hide-x-ads] {
+  display: none !important;
+}
+
+/* New X client: shrink a timeline row once everything in it is hidden, so the virtualized
+   list re-measures it and doesn't leave a gap. 1px rather than 0 so the row still gets measured. */
+li[data-index]:has([data-hide-x-ads]):not(:has([role="article"][data-href]:not([data-hide-x-ads]))) {
+  height: 1px !important;
+  min-height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* Premium upsells in the sidebar */
+aside[aria-label="Subscribe to Premium"],
+aside[aria-label="Upgrade to Premium+"] {
+  display: none !important;
+}

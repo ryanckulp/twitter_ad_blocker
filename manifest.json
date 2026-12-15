@@ -1,27 +1,26 @@
 {
   "manifest_version": 3,
   "name": "Hide X.com Ads",
-  "action": {},
   "short_name": "Block Ads on X",
   "description": "Free tool that hides Promoted Tweets/Posts while you browse X.com (formerly Twitter).",
-  "version": "1.2.1",
-  "icons": { "16": "img/hide-x-ads-16.png",
-           "48": "img/hide-x-ads-48.png",
-          "128": "img/hide-x-ads-128.png" },
-  "permissions": [
-  ],
+  "version": "1.2.2",
+  "icons": {
+    "16": "img/hide-x-ads-16.png",
+    "48": "img/hide-x-ads-48.png",
+    "128": "img/hide-x-ads-128.png"
+  },
+  "action": {},
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
       "matches": [
-        "http://*.twitter.com/*",
-        "https://*.twitter.com/*",
-        "http://*.x.com/*",
-        "https://*.x.com/*"
-        ],
-      "js":["content.js"]
+        "*://*.x.com/*",
+        "*://*.twitter.com/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"]
     }
   ]
 }
